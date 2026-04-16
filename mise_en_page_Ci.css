@@ -1,0 +1,296 @@
+.container
+{
+	display: flex;
+	margin-bottom: 10px;
+	align-items: center; 
+}
+
+h1 
+{
+margin: auto;
+text-align: center;
+font-size: 50px;
+color: #00b0f0;
+border: solid;
+padding-left: 15px;
+padding-right: 15px;
+}
+
+img
+{
+  height: 100px;
+  width: 300px;
+}
+
+
+#map 
+{ 
+height: 800px ; 
+margin: auto; 
+}
+
+
+.bandeau {
+width:100%;
+height:20px;
+background-color:#00b0f0;}
+
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+    background-image: url("images_ci/logo_flamme.jpg"); /* insérer l'image en arrière plan */
+	background-attachment: fixed;
+	background-size: 40%;
+	background-position: center;
+
+}
+html,
+body,
+#mapid {
+  height: 100%;
+  width: 100%;
+}
+
+
+.legend {
+  width: 750px;
+  height: 470px;
+  column-width: 200px;
+  margin: auto;
+  padding: 6px 8px;
+  font: 14px Arial, Helvetica, sans-serif;
+  background: white;
+  background: rgba(255, 255, 255, 0.8);
+  line-height: 24px;
+  color: #555;
+}
+
+.legend h4 {
+  font-size: 18px;
+  margin: 8px 12px 8px;
+  color: #777;
+}
+
+.legend h5 {
+
+  font-size: 14px;
+  margin: 2px 12px 8px;
+  color: #777;
+}
+
+.legend span {
+  position: relative;
+  bottom: 3px;
+}
+
+.legend i {
+  width: 18px;
+  height: 18px;
+  float: left;
+  margin: 0 8px 0 0;
+  opacity: 0.7;
+}
+
+.legend i.ligne {
+  width: 18px;
+  height: 3px;
+  float: left;
+  margin: 8px 8px 0 0;
+  opacity: 0.7;
+}
+
+.legend i.icon {
+  width: 20px;
+  height: 20px;
+  background-size: 18px;
+}
+
+.legend i.icon2 {
+  width: 13px;
+  height: 13px;
+  background-size: 18px;
+}
+
+.legend div, .legend p {
+  float: left;
+  margin: 0px 8px 0px 0px;
+  opacity: 0.7;
+}
+
+.squareE {
+    width: 20px;
+    height: 20px;
+    background: blue;
+}
+
+
+.rectangelE {
+    width: 30px;
+    height: 18px;
+    background: blue;
+}
+
+.circleE {
+    width: 20px;
+    height: 20px;
+    background: blue;
+    border-radius: 50%;
+}
+
+.triangelE {
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 20px solid blue;
+}
+
+.squareEbis {
+	width: 1px;
+    height: 1px;
+    background: transparent;
+}
+
+.squarePbis {
+    width: 1px;
+    height: 1px;
+    background: transparent;
+}
+
+.squareP {
+    width: 20px;
+    height: 20px;
+    background: purple;
+}
+
+
+.rectangelP {
+    width: 30px;
+    height: 18px;
+    background: purple;
+}
+
+
+.circleP {
+    width: 20px;
+    height: 20px;
+    background: purple;
+    border-radius: 50%;
+}
+
+
+.triangelP {
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 20px solid purple;
+}
+  
+ .squareEnv {
+    width: 20px;
+    height: 20px;
+    background: red;
+}
+
+
+.rectangelEnv {
+    width: 30px;
+    height: 18px;
+    background: red;
+}
+
+
+.circleEnv {
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+}
+
+
+.triangelEnv {
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 20px solid red;
+} 
+  
+.my-control
+{
+	background-color : white;
+}
+
+.my-button-class
+{
+	padding : 2px;
+	display : block;
+}
+
+.carreIcone{
+	width: 13px;
+	height: 13px;
+	border: 3px dotted brown;
+}
+
+.carreIconeDep{
+	width: 18px;
+	height: 18px;
+	border: 1px solid black;
+}
+
+.my-controlBIS {
+  padding-left : 10px;
+  padding-right : 10px;
+  padding-bottom : 10px;
+  background-color : white;
+}
+
+.button-classBIS {
+  padding : 2px;
+  margin-top : 5px;
+  width : 50px;
+}
+
+.input-numberBIS {
+  width : 60px;
+  display: block;
+}
+
+#containerTuto {
+width: 60%;
+margin: auto;
+display: block;
+background: white;
+opacity: 0.8;
+padding: 10px 25px; 
+border: 6px solid #00b0f0; 
+margin-top: 35px; 
+}
+
+.symbols {
+	display: flex;
+	align-items: center; 
+}
+
+.iconSymbol {
+	width: 20px;
+	height: 20px;
+	padding-left: 5px;
+	padding-right: 5px;
+}
+
+.iconSymbolPeM {
+	width: 20px;
+	height: 40px;
+	padding-left: 5px;
+	padding-right: 5px;
+}
+
+.bordure {
+	border-bottom:1px solid #00b0f0;
+}
+

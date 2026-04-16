@@ -1,0 +1,246 @@
+ <!DOCTYPE html>
+ <html lang='fr'>
+	
+	<head>
+		<title>DECI Menard HYDRANTS - Carte de Laize-Clinchamps</title> 
+		<meta charset="UTF-8">
+		<link rel="stylesheet" href="mise_en_page_Ci.css" />
+		<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"
+		integrity="sha256-kLaT2GOSpHechhsozzB+flnD+zUyjE2LlfWPgU04xyI="
+		crossorigin=""/>
+
+		<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"  
+		 integrity="sha256-WBkoXOwTeyKclOHuWtc+i2uENFpDZ9YPdf5Hf+D7ewM="
+		 crossorigin=""> </script>
+		 
+		<script src="https://code.jquery.com/jquery-3.1.1.min.js"></script>
+
+
+		<script src='https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/Leaflet.fullscreen.min.js'></script>
+		<link href='https://api.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v1.0.1/leaflet.fullscreen.css' rel='stylesheet' />
+
+
+		<link rel="stylesheet" type="text/css" href="https://ptma.github.io/Leaflet.Measure/src/leaflet.measure.css"> 
+		<script type="text/javascript" src="https://ptma.github.io/Leaflet.Measure/src/leaflet.measure.js"></script> 
+	</head>
+
+	<body>
+
+		<div class="container">
+			<img src="images_ci/logo_hydrants.png"/> 
+			<h1> Carte de la défense incendie de Laize-Clinchamps </h1>
+		</div>
+
+		<div class="bandeau"> </div>
+		<div id="map"></div>
+		<div class="bandeau"> </div>
+
+		<style> 
+
+			.tooltipDeciExistante 
+			{
+				color : blue;
+				font-weight: bold;
+			}
+
+			.tooltipDeciPotentielle 
+			{
+				color : purple;
+				font-weight: bold;
+			}
+
+			.messageEtiquetteSection 
+			{
+				color : orange;
+				font-weight: bold;
+			}
+
+			.messageEtiquettePEN{
+				color : #237AAC;
+				font-weight: bold;
+			}
+
+			.messageLD{
+				color : red;
+				font-weight: bold;
+			}
+
+			.messageEtiquettePn{
+				color: black;
+			}
+
+		</style>
+
+		<script src="donnees_ci_lc/pei_existants_lc.geojson"> </script>
+		<script src="donnees_ci_lc/pei_potentiels_lc.geojson"> </script>
+		<script src="donnees_ci_lc/limites_200m_deci_existante_lc.geojson"> </script>
+		<script src="donnees_ci_lc/limites_400m_deci_existante_lc.geojson"> </script>
+		<script src="donnees_ci_lc/limites_200m_deci_potentielle_lc.geojson"> </script>
+		<script src="donnees_ci_lc/limites_400m_deci_potentielle_lc.geojson"> </script>
+		<script src="donnees_ci_lc/bati_communal_lc2.geojson"> </script>
+		<script src="donnees_ci_lc/bati_communal_points_lc2.geojson"> </script>
+		<script src="donnees_ci_lc/bati_communal_impact_lc.geojson"> </script>
+		<script src="donnees_ci_lc/pen_lc.geojson"> </script>
+		<script src="donnees_ci_lc/icpe_lc.geojson"> </script>
+		<script src="donnees_ci_lc/parcelles_urbanisables_lc.geojson"> </script>
+		<script src="donnees_ci_lc/parcelles_cadastrales_sections_lc.geojson"> </script>
+		<script src="donnees_ci_lc/parcelles_cadastrales_lc.geojson"> </script>
+		<script src="donnees_ci_lc/lieux_dits_lc.geojson"> </script>
+		<script src="donnees_ci_lc/limites_communales_lc.geojson"> </script>
+
+		<script src="script_webmapp.js"></script>
+
+
+
+		<div id="containerTuto"> 
+
+			<h2> Tutoriel de la carte : </h2> 
+
+			<div class="symbols"> 
+				<p> Le symbole </p> 
+				<img class="iconSymbolPeM" src="images_ci/plus_et_moins.png"/>
+				<p> permet de régler le niveau de zoom souhaité. Il est également possible de régler le niveau de zoom avec la mollette de la souris.</p>
+			</div>
+
+				<div class="bordure"></div>
+ 
+			<div class="symbols"> 
+				<p> Le symbole </p>
+				<img class="iconSymbol" src="images_ci/plein_ecran.png"/>
+				<p> permet de passer la carte en plein écran, cliquer une seconde fois sur le symbole permet de revenir à l’état initial.</p>
+			</div>
+
+				<div class="bordure"></div> 
+
+			<div class="symbols"> 
+				<p> Le symbole </p>
+				<img class="iconSymbol" src="images_ci/equerre.png"/>
+				<p> permet d’effectuer des mesures de distances et de surfaces. </p>
+			</div>
+				<ul>
+					<li> Le premier permet de mesurer des distances à vol d’oiseau en mètres </li>
+					<li> Le second permet de mesurer des surfaces en m² </li>
+				</ul>
+
+				<p> Comment utiliser l'outil ? </p>
+
+				<ul>
+					<li> Cliquez une première fois sur le bouton gauche de la souris pour créer le point de départ de la distance/surface à mesurer souhaitée </li>
+					<li> Cliquez ensuite plusieurs fois sur le bouton gauche de la souris pour tracer le chemin/la surface à mesurer </li>
+					<li> Cliquez une fois sur le bouton droit de la souris pour arrêter la mesure de la distance/surface</li>
+				</ul>
+
+				<div class="bordure"></div> 
+
+			<div class="symbols">
+				<p> Le symbole </p>
+				<img class="iconSymbol" src="images_ci/liste_a_puces.png"/>
+				<p> permet d’afficher et de supprimer l’intégralité de la légende de la carte. </p> 
+			</div>
+
+				<div class="bordure"></div> 
+
+			<div class="symbols">
+				<p> Le symbole </p>
+				<img class="iconSymbol" src="images_ci/banner.png"/>
+				<p> permet d’afficher et de supprimer les limites communales.</p>
+			</div>
+
+				<div class="bordure"></div>
+
+			<div class="symbols">
+				<p> Le symbole </p>
+				<img class="iconSymbol" src="images_ci/carte.jpg"/>
+				<p> permet d'afficher : </p>
+			</div>
+				<ul>
+					<li> La DECI potentielle </li>
+					<li> Les limites de couvertures de la DECI potentielle </li>
+					<li> La couche du bâti communal avec la classification des cibles </li>
+				</ul>
+				<p> Avec cette option, il est possible d'apercevoir pour chaque PEI potentiel les bâtis concernés par ce dernier. </p>
+				<ul>
+					<li> Passer le curseur de la souris sur le cercle en pointillé autour du PEI concerné pour mettre en surbrillance les limites de couverture de la DECI ainsi que l'ensemble des bâtis concernés </li>
+					<li> Enlever le curseur de la souris du cercle pour remettre le style par défaut </li>
+				</ul>
+
+			<div class="bordure"></div>
+
+			<p> L’onglet " Sélection de(s) parcelle(s) : " situé en haut à droite de la carte permet de sélectionner spécifiquement certaines parcelles en fonction de leurs numéros. En cliquant sur 
+			la parcelle en question, on peut ouvrir une fenêtre avec l’intégralité de son numéro. </p> 
+	
+			<p> Précision, en utilisant le filtre, il est possible que plusieurs parcelles en sortent. Pour effectuer un tri complémentaire, il est possible de sélectionner la couche 
+			« Sections des parcelles » dans le contrôleur, permettant d’afficher tous les découpages parcellaires par sections.</p>
+	
+			<p> Pour effacer votre sélection, cliquer une fois sur l’onglet « Effacer ». Attention, si vous cliquer plusieurs fois sur le bouton « Filtre », plusieurs sélections seront alors effectuées. 
+			Le bouton « Effacer » permet seulement d’effacer la dernière sélection. </p>
+	
+			<div class="symbols">
+				<p> Pour effacer l’intégralité des sélections, réinitialiser la page en cliquant sur la flèche </p>
+				<img class="iconSymbol" src="images_ci/fleche_retour.png"/>	
+				<p>tout en haut à gauche de la page web.</p>
+			</div>
+
+			<div class="bordure"></div>
+
+			<div class="symbols">
+				<p> Le contrôleur des couches représenté par le symbole </p>
+				<img class="iconSymbol" src="images_ci/controleur.png"/>	
+				<p> est réparti en 2 morceaux : </p>
+			</div>
+				<p> La première partie contient les différents fonds cartographiques implémentés dans la carte </p>
+	
+				<ul>
+					<li> Le fond de carte standard de OpenStreetMap </li>
+					<li> Le fond de carte topographique de de OpenStreetMap </li>
+					<li> Le fond de carte topographique de Géoportail (IGN) </li>
+					<li> Le fond de carte en imagerie satellite de Géoportail (IGN) </li>
+				</ul>
+
+				<p> La seconde partie contient toutes les couches de données de la commune à savoir : </p>
+	
+				<ul>
+					<li> La Défense Extérieure Contre Incendie (existante et potentielle) </li>
+					<li> Les limites de couvertures de cette DECI (existante et potentielle) </li>
+					<li> L'intégralité du bâti communal représenté sous 3 formes différentes 
+													<ul>
+														<li> La nature du bâti </li>
+														<li> La classification des risques </li>
+														<li> La classification des cibles </li>
+													</ul> </li>
+					<li> Les parcelles cadastrales représentées par 3 découpages différents :
+													<ul>
+														<li> Le découpage par sections (ex: A, B, ZA, ZB …) </li>
+														<li> Le découpage par numéro de parcelles (ex: 1, 2, 3, 4 …) </li>
+														<li> Le découpage par référence de parcelles (ex: 35086 000 ZB 33, …), identique à celui par numéro, 
+														cependant, on va renseigner, dans la Pop-up (petite fenêtre contenant des informations (cette notion est évoquée un peu plus loin dans le tutoriel)), 
+														l’intégralité de la référence de la parcelle. </li>
+													</ul> </li>
+					<li> Les ICPE </li>
+					<li> Les Points d'Eau Naturels </li>
+					<li> Le découpage sectoriel de l'étude (appelé "Découpage Lieux-dits") </li>
+				</ul>
+
+			<p> Pratiquement toutes les couches de données possèdent une petite fenêtre secondaire, appelée une Pop-up, contenant les informations de l’entité en question, lorsque l’on clique dessus. 
+			Par exemple, on peut afficher l’intégralité des données d’un bâti présent sur la commune en cliquant dessus. </p>
+	
+			<p> Voici la liste des couches ayant des fenêtres contextuelles ainsi que leur contenu : </p>
+	
+			<ul>
+				<li> « DECI existante » {catégorie ; diamètre ; débit/volume ; adresse} </li>
+				<li> « DECI potentielle » {N° de PEI ; localisation ; nature ; type ; potentiel hydraulique ; ordre de priorité ; remarques}</li>
+				<li> « Nature du bâti », « Classification des risques », « Classification des cibles » {nature ; nom ; niveaux ; potentiel hydraulique ; courant de risque ; surface au sol ; 
+				surface au sol + étages ; Surface total (cumul des bâtis non isolés) ; Bâti isolé ?} </li>
+				<li> « ICPE » {NOM ; Numéro de Siret} </li>
+				<li> « Parcelles cadastrales (numéros) » {numéro de parcelle} ; (pas besoin de cliquer sur l’entité pour afficher la fenêtre contextuelle, il suffit juste de passer le curseur dessus) </li>
+				<li> « Parcelles cadastrales (références) » {référence de parcelle} </li> 
+				<li> « Lieux-dits » {le numéro du secteur ; le nom du secteur} ; (pas besoin de cliquer sur l’entité pour afficher la fenêtre contextuelle, il suffit juste de passer le curseur dessus) </li>
+			</ul>
+	
+			<p> ⚠ Seuls les pop-ups de la dernière couche ajoutée grâce au contrôleur des couches peuvent-êtres ouvertes (exceptées pour les couches concernant la DECI). Pour afficher les Pop-ups d’une couche, 
+			il faut soit fermer les autres couches de données, soit réajouter la couche concernée. </p>
+		</div>
+	
+	</body>
+
+</html>
